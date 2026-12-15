@@ -1,10 +1,10 @@
 pipeline {
  agent any
- options { disableConcurrentBuilds(); timestamps() }
+ options { skipDefaultCheckout(); disableConcurrentBuilds(); timestamps() }
  parameters { booleanParam(name: 'DEPLOY', defaultValue: false, description: 'Deploy to the configured local Docker Compose host') }
  stages {
   stage('Checkout') { steps { checkout scm } }
-  stage('Install Dependencies') { steps { sh 'if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi' } }
+  stage('Install Dependencies') { steps { sh 'npm ci --no-audit --no-fund' } }
   stage('Code Quality Checks') { steps { sh 'npm run check' } }
   stage('Run Tests') { steps { sh 'npm test' } }
   stage('Build Application') { steps { sh 'npm run build' } }

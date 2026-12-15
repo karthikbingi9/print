@@ -4,3 +4,6 @@ dist/
 private-files/
 coverage/
 *.log
+
+.env.*
+!.env.example

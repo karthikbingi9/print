@@ -9,7 +9,8 @@
     "start": "node --env-file-if-exists=.env server/index.js",
     "migrate": "node --env-file-if-exists=.env server/migrate.js",
     "test": "node --test test/*.test.js",
-    "check": "node --check server/index.js && node --check server/core.js && node --check server/storage.js && node --check server/migrate.js"
+    "test:integration": "node --test test/integration.js",
+    "check": "node --check server/index.js && node --check server/pricing.js && node --check server/db.js && node --check server/core.js && node --check server/storage.js && node --check server/migrate.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.850.0",

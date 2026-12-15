@@ -3,3 +3,8 @@ node_modules
 .env
 private-files
 dist
+
+.env.*
+!.env.example
+*.log
+coverage

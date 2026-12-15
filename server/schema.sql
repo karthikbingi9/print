@@ -32,3 +32,4 @@ CREATE TABLE IF NOT EXISTS payments (
  days integer,page_limit integer,gateway_payment text UNIQUE,status text NOT NULL DEFAULT 'created',created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE TABLE IF NOT EXISTS audit_logs (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,actor uuid REFERENCES users(id),business_id uuid REFERENCES businesses(id),action text NOT NULL,details jsonb NOT NULL DEFAULT '{}',created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX IF NOT EXISTS documents_order ON documents(order_id);
