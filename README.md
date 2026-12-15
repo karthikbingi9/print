@@ -9,7 +9,7 @@ Browser (React/Vite) -> Express REST API -> PostgreSQL, private local files or S
 ## Local installation (Node 22, PostgreSQL 16)
 1. Create a PostgreSQL role and database named printflow with a strong password.
 2. Copy .env.example to .env; update DATABASE_URL and PUBLIC_URL.
-3. npm install
+3. npm ci
 4. npm run migrate
 5. npm run check && npm test && npm run build
 6. npm start
@@ -27,7 +27,7 @@ Run docker compose up -d --build --wait. Open http://localhost:3000 on the host.
 - Install ClamAV and update signatures before accepting documents. Docker runtime includes scanner binary, but database provisioning is required: mount a current ClamAV signatures database at /var/lib/clamav or use a managed refresh process. Uploads fail closed in production if scanner fails. Test scanner availability and resource limits.
 - Configure Razorpay test keys and webhook secret first, subscribe to payment.captured and point webhook at /api/payments/webhook. Verify captured payment and retries in sandbox before switching to live keys. Never publish credentials.
 - Configure SMTP_URL and MAIL_FROM for password reset. Bootstrap an admin with ADMIN_EMAIL and ADMIN_PASSWORD (16+ characters) using npm run migrate; then remove bootstrap secrets. Never share tracking links.
-- Run npm install, npm run migrate, npm test, npm run build, NODE_ENV=production npm start behind a dedicated systemd service, or Docker Compose with the same env. For systemd use a non-root user, WorkingDirectory, EnvironmentFile, restart policy, and ExecStart=/usr/bin/node server/index.js.
+- Run npm ci, npm run migrate, npm test, npm run build, NODE_ENV=production npm start behind a dedicated systemd service, or Docker Compose with the same env. For systemd use a non-root user, WorkingDirectory, EnvironmentFile, restart policy, and ExecStart=/usr/bin/node server/index.js.
 - Review privacy/terms drafts, load test, review security and dependency advisories, add email verification and staff provisioning, finalize billing reconciliation and retention monitoring before public use.
 
 ## API
@@ -55,4 +55,10 @@ deploy/: Nginx configuration.
 Dockerfile, compose.yaml, Jenkinsfile: deployment and CI.
 
 ## Verification and known limitations
-Reference public pages confirm QR upload, document settings, queue, manual printing, shop payments and subscriptions. Private dashboard and checkout not inspected. Tracking, admin, expanded statuses and payment recording are additions. Direct SQL and JavaScript React replace Prisma/TypeScript/Tailwind. A single multi-stage Dockerfile serves compiled UI and API; Nginx is external. No lockfile is generated until npm install succeeds; commit the resulting lockfile and switch CI/Docker to npm ci. No production deployment, full browser E2E, external payment, S3, SMTP, or printer verification is asserted. Missing staff enrollment, email verification, subscription reminder delivery, formal receipts, advanced analytics, pagination, and automated rollback. Polling rather than WebSockets. A4 is the only configured paper size. PDF preview uses browser/PDF-lib rather than PDF.js. Public contact and legal pages are operator-configurable drafts. A security review is mandatory before uploading sensitive files.
+Reference public pages confirm QR upload, document settings, queue, manual printing, shop payments and subscriptions. Private dashboard and checkout not inspected. Tracking, admin, expanded statuses and payment recording are additions. Direct SQL and JavaScript React replace Prisma/TypeScript/Tailwind. A single multi-stage Dockerfile serves compiled UI and API; Nginx is external. The lockfile pins dependencies for local, CI and Docker builds. No production deployment, full browser E2E, external payment, S3, SMTP, or printer verification is asserted. Missing staff enrollment, email verification, subscription reminder delivery, formal receipts, advanced analytics, and automated rollback. Polling rather than WebSockets. A4 is the only configured paper size. PDF preview uses browser/PDF-lib rather than PDF.js. Public contact and legal pages are operator-configurable drafts. A security review is mandatory before uploading sensitive files.
+
+## Queue and testing
+
+Run `npm run migrate` after updating to add the document lookup index. The dashboard searches customer names, contacts, order IDs, statuses and filenames across the shop. Each page shows up to 50 orders, newest first. Statistics cover the entire shop. Live updates may move orders between pages.
+
+For API tests, start the app against a disposable database with local storage and run `npm run test:integration` with PUBLIC_URL set to the running server. This creates shops and sample orders. Never point integration tests at production.
