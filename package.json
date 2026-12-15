@@ -1,0 +1,35 @@
+{
+  "name": "printflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "migrate": "node --env-file-if-exists=.env server/migrate.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check server/index.js && node --check server/core.js && node --check server/storage.js && node --check server/migrate.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.850.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "pg": "^8.16.3",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.34.3",
+    "qrcode": "^1.5.4",
+    "zod": "^3.25.76",
+    "nodemailer": "^7.0.5",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "lucide-react": "^0.511.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "typescript": "^5.8.3"
+  }
+}
